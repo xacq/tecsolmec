@@ -5,6 +5,28 @@ menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.c
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('click',e=>{if(!e.target.closest('.header'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+/* ---- Dark mode toggle ---- */
+const darkToggle=document.getElementById('dark-toggle');
+function applyTheme(dark){
+  document.documentElement.setAttribute('data-theme',dark?'dark':'');
+  if(darkToggle){
+    darkToggle.querySelector('span').textContent=dark?'☀️':'🌙';
+    darkToggle.setAttribute('aria-label',dark?'Cambiar a modo claro':'Cambiar a modo oscuro');
+  }
+}
+const prefersDark=matchMedia('(prefers-color-scheme: dark)');
+const storedTheme=localStorage.getItem('tecsolmec-theme');
+applyTheme(storedTheme==='dark'||(storedTheme===null&&prefersDark.matches));
+if(darkToggle){
+  darkToggle.addEventListener('click',()=>{
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    const next=!isDark;
+    applyTheme(next);
+    localStorage.setItem('tecsolmec-theme',next?'dark':'light');
+  });
+}
+
 const heroImage=document.querySelector('.hero-visual > img');
 const slides=[
 ['assets/taller.jpeg','Operario trabajando con amoladora sobre una estructura metálica','Preparación de estructuras.\nEl proyecto empieza en el taller.','46% 45%'],
