@@ -501,9 +501,23 @@ figcaption p { font-size: 19px; line-height: 1.4; margin: 12px 0 0; white-space:
 .contact h2 em { font-style: normal; color: #bcd6ff; }
 .contact .eyebrow { color: #e3edff; }
 .contact p:not(.eyebrow) { color: #e0eaff; font-size: 16px; margin: 24px 0 0; }
-.contact-side { display: flex; flex-direction: column; align-items: flex-start; min-width: 260px; }
+.contact > div:first-child { text-align: center; }
+.contact-side { display: flex; flex-direction: column; align-items: center; min-width: 260px; }
 .phone { font-size: 28px; font-weight: 700; letter-spacing: .5px; margin-top: 27px; }
 .contact-note { font-size: 14px; color: #d9e6ff; margin-top: 3px; }
+.contact-icons { display: flex; gap: 14px; margin-top: 22px; margin-bottom: 6px; }
+.contact-icon-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; letter-spacing: .3px;
+  padding: 10px 18px; border-radius: 50px;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.contact-icon-link:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.contact-icon-wa { background: #25d366; color: #fff; }
+.contact-icon-wa:hover { background: #1fbb5b; }
+.contact-icon-mail { background: rgba(255,255,255,.15); color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+.contact-icon-mail:hover { background: rgba(255,255,255,.25); }
 
 /* ---------- 13. FOOTER ---------- */
 footer {
